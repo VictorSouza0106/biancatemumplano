@@ -4,7 +4,7 @@
 
   <div class="plans">
     @for (plan of plans(); track plan.id) {
-      <app-plan-card [plan]="plan" />
+      <app-plan-card [plan]="plan" [proposalName]="proposalName()" />
     }
   </div>
 

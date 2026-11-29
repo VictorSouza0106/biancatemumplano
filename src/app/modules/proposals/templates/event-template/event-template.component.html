@@ -5,7 +5,7 @@
   <app-intro />
   <app-approach />
   <app-statement />
-  <app-investment [plans]="contentData().plans" />
+  <app-investment [plans]="contentData().plans" [proposalName]="contentData().name" />
   <app-care />
   <app-next-steps [proposalName]="contentData().name" />
 </main>

@@ -11,4 +11,5 @@ import { IProposalPlan } from '../../interfaces/proposal.interfaces';
 })
 export class InvestmentComponent {
   readonly plans = input.required<readonly IProposalPlan[]>();
+  readonly proposalName = input.required<string>();
 }

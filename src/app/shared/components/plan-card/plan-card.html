@@ -21,6 +21,7 @@
     target="_blank"
     rel="noopener noreferrer"
     [attr.aria-label]="'Contratar plano ' + plan().name + ' pelo WhatsApp'"
+    (click)="trackPlanSelection()"
   >
     Contratar
   </a>

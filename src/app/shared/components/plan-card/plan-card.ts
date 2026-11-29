@@ -1,5 +1,7 @@
-import { Component, computed, input } from '@angular/core';
+import { Component, computed, inject, input } from '@angular/core';
 import { IProposalPlan } from 'src/app/modules/proposals/interfaces/proposal.interfaces';
+import { PostHogService } from '../../services/posthog.service';
+import dayjs from 'dayjs';
 
 @Component({
   selector: 'app-plan-card',
@@ -8,6 +10,8 @@ import { IProposalPlan } from 'src/app/modules/proposals/interfaces/proposal.int
 })
 export class PlanCard {
   readonly plan = input.required<IProposalPlan>();
+  readonly proposalName = input.required<string>();
+  private readonly posthogService = inject(PostHogService);
 
   readonly whatsappUrl = computed(() => {
     const plan = this.plan();
@@ -22,4 +26,15 @@ export class PlanCard {
 
     return `https://api.whatsapp.com/send?phone=5519997810267&text=${encodeURIComponent(message)}`;
   });
+
+  trackPlanSelection(): void {
+    const plan = this.plan();
+
+    this.posthogService.posthog.capture('proposal_plan_selected', {
+      proposal_name: this.proposalName(),
+      plan_name: plan.name,
+      plan_price: plan.price,
+      date: dayjs().format('YY-MM-DD'),
+    });
+  }
 }
