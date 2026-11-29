@@ -21,5 +21,12 @@ export const routes: Routes = [
             import('./proposals/queren-larissa/queren-larissa.component').then(
                 m => m.QuerenLarissaComponent
             )
+    },
+    {
+        path: 'mayara-despedida-de-solteira',
+        loadComponent: () =>
+            import('./proposals/mayara-despedida-de-solteira/mayara-despedida-de-solteira.component').then(
+                m => m.MayaraDespedidaDeSolteiraComponent
+            )
     }
 ];
