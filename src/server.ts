@@ -6,11 +6,14 @@ import {
 } from '@angular/ssr/node';
 import express from 'express';
 import { join } from 'node:path';
+import { posthogLogger, shutdownPostHogLogger } from './posthog-logger';
 
 const browserDistFolder = join(import.meta.dirname, '../browser');
 
 const app = express();
 const angularApp = new AngularNodeAppEngine();
+
+process.once('beforeExit', shutdownPostHogLogger);
 
 /**
  * Example Express Rest API endpoints can be defined here.
@@ -41,10 +44,20 @@ app.use(
 app.use((req, res, next) => {
   angularApp
     .handle(req)
-    .then((response) =>
-      response ? writeResponseToNodeResponse(response, res) : next(),
-    )
-    .catch(next);
+    .then((response) => {
+      posthogLogger.info('Angular SSR render completed', {
+        event: 'angular_ssr_render_completed',
+        response_rendered: Boolean(response),
+      });
+
+      return response ? writeResponseToNodeResponse(response, res) : next();
+    })
+    .catch((error) => {
+      posthogLogger.error('Angular SSR render failed', {
+        event: 'angular_ssr_render_failed',
+      });
+      next(error);
+    });
 });
 
 /**
@@ -59,6 +72,9 @@ if (isMainModule(import.meta.url) || process.env['pm_id']) {
     }
 
     console.log(`Node Express server listening on http://localhost:${port}`);
+    posthogLogger.info('Node Express server started', {
+      event: 'node_server_started',
+    });
   });
 }
 
