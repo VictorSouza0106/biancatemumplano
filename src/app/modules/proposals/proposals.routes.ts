@@ -28,5 +28,12 @@ export const routes: Routes = [
             import('./proposals/mayara-despedida-de-solteira/mayara-despedida-de-solteira.component').then(
                 m => m.MayaraDespedidaDeSolteiraComponent
             )
+    },
+    {
+        path: 'daniella-malaquias',
+        loadComponent: () =>
+            import('./proposals/daniella-malaquias/daniella-malaquias.component').then(
+                m => m.DaniellaMalaquiasComponent
+            )
     }
 ];
