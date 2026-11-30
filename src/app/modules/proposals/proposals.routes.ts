@@ -35,5 +35,12 @@ export const routes: Routes = [
             import('./proposals/daniella-malaquias/daniella-malaquias.component').then(
                 m => m.DaniellaMalaquiasComponent
             )
+    },
+    {
+        path: 'ualaf-pedido-de-noivado',
+        loadComponent: () =>
+            import('./proposals/ualaf-pedido-de-noivado/ualaf-pedido-de-noivado.component').then(
+                m => m.UalafPedidoDeNoivadoComponent
+            )
     }
 ];
