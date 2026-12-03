@@ -49,5 +49,12 @@ export const routes: Routes = [
             import('./proposals/julio-monteiro/julio-monteiro.component').then(
                 m => m.JulioMonteiroComponent
             )
+    },
+    {
+        path: 'michelle',
+        loadComponent: () =>
+            import('./proposals/michelle/michelle.component').then(
+                m => m.MichelleComponent
+            )
     }
 ];
