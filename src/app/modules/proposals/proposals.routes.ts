@@ -56,5 +56,12 @@ export const routes: Routes = [
             import('./proposals/michelle/michelle.component').then(
                 m => m.MichelleComponent
             )
+    },
+    {
+        path: 'thais-carolina',
+        loadComponent: () =>
+            import('./proposals/thais-carolina/thais-carolina.component').then(
+                m => m.ThaisCarolinaComponent
+            )
     }
 ];
