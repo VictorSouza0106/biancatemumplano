@@ -14,7 +14,9 @@
       <li>{{ feature }}</li>
     }
   </ul>
-  <p class="plan-count">Até <strong>{{ plan().photoCount }} fotos</strong><br />entregues!</p>
+  @if (plan().photoCount != null) {
+    <p class="plan-count">Até <strong>{{ plan().photoCount }} fotos</strong><br />entregues!</p>
+  }
   <a
     class="plan-button"
     [href]="whatsappUrl()"

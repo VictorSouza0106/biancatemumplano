@@ -6,6 +6,7 @@
   <app-approach />
   <app-statement />
   <app-investment [plans]="contentData().plans" [proposalName]="contentData().name" />
+  <ng-content select="[after-investment]" />
   <app-care />
   <app-next-steps [proposalName]="contentData().name" />
 </main>

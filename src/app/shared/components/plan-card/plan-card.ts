@@ -20,11 +20,15 @@ export class PlanCard {
       '',
       'Detalhes:',
       `*Investimento:* ${plan.price}`,
-      `*Prazo de entrega:* ${plan.delivery}`,
-      `*Quantidade de fotos:* Até ${plan.photoCount} fotos`,
-    ].join('\n');
+    ];
+    if (plan.delivery) {
+      message.push(`*Prazo de entrega:* ${plan.delivery}`);
+    }
+    if (plan.photoCount != null) {
+      message.push(`*Quantidade de fotos:* Até ${plan.photoCount} fotos`);
+    }
 
-    return `https://api.whatsapp.com/send?phone=5519997810267&text=${encodeURIComponent(message)}`;
+    return `https://api.whatsapp.com/send?phone=5519997810267&text=${encodeURIComponent(message.join('\n'))}`;
   });
 
   trackPlanSelection(): void {
