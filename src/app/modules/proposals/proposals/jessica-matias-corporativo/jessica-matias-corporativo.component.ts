@@ -20,6 +20,7 @@ export class JessicaMatiasCorporativoComponent {
       features: [
         'Edição refinada com tratamento prioritário.',
         'Registros exclusivos com olhar artístico e composições estratégicas.',
+        'Guia exclusivo BTP para valorizar sua imagem e fortalecer seu posicionamento profissional.',
         'Equipamentos profissionais de alta performance.',
         'Direção fotográfica personalizada e registros espontâneos.',
         'Álbum de memórias com 20 fotografias impressas e sofisticada capa em couro.',
