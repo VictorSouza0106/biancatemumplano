@@ -1,0 +1,21 @@
+.premium-album {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 3rem 1.5rem calc(6rem + env(safe-area-inset-bottom));
+  background: #fbf8f2;
+  color: #61706b;
+  font: 15px/1.6 'DM Sans', Arial, sans-serif;
+  text-align: center;
+
+  img {
+    display: block;
+    width: min(100%, 326px);
+    height: auto;
+    margin: 0 auto;
+    border-radius: 1rem;
+  }
+
+  figcaption {
+    margin-block-start: 0.5rem;
+  }
+}

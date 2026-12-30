@@ -77,5 +77,12 @@ export const routes: Routes = [
             import('./proposals/jessica-matias-corporativo/jessica-matias-corporativo.component').then(
                 m => m.JessicaMatiasCorporativoComponent
             )
+    },
+    {
+        path: 'jessica-matias-ensaio-corporativo',
+        loadComponent: () =>
+            import('./proposals/jessica-matias-ensaio-corporativo/jessica-matias-ensaio-corporativo.component').then(
+                m => m.JessicaMatiasEnsaioCorporativoComponent
+            )
     }
 ];
